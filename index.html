@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultorio Quiropráctico - Ruth Rodriguez de Marquez</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-blue: #0056b3;
+            --light-blue: #e7f1ff;
+            --white: #ffffff;
+            --gray-light: #f8f9fa;
+            --gray-text: #495057;
+            --accent-orange: #ff8c00;
+            --accent-green: #28a745;
+            --shadow-3d: 0 4px 0 #003d7a;
+            --shadow-3d-active: 0 1px 0 #003d7a;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--gray-text);
+            background-color: var(--white);
+        }
+
+        /* Reusable Components */
+        .btn-3d {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--primary-blue);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            box-shadow: var(--shadow-3d);
+            transition: all 0.1s ease;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-3d:active {
+            transform: translateY(3px);
+            box-shadow: var(--shadow-3d-active);
+        }
+
+        .btn-accent {
+            background-color: var(--accent-orange);
+            box-shadow: 0 4px 0 #cc7000;
+        }
+
+        .btn-accent:active {
+            box-shadow: 0 1px 0 #cc7000;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            padding: 15px 5%;
+            border-bottom: 2px solid var(--light-blue);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+
+        .contact-info {
+            font-size: 0.9rem;
+            text-align: right;
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; text-align: center; }
+            .contact-info { text-align: center; margin-top: 10px; }
+        }
+
+        /* Hero Section with Parallax */
+        .hero {
+            height: 400px;
+            background: linear-gradient(rgba(0, 86, 179, 0.1), rgba(0, 86, 179, 0.1)), url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=1600') center/cover;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-carousel {
+            width: 100%;
+            max-width: 1200px;
+            height: 90%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-item {
+            position: absolute;
+            width: 90%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gray-light);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .carousel-item.active {
+            opacity: 1;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .hero-content {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 60px 5%;
+            background-color: var(--white);
+            text-align: center;
+        }
+
+        .services h2 {
+            margin-bottom: 40px;
+            color: var(--primary-blue);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            padding: 30px;
+            background: var(--gray-light);
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+            border: 1px solid #eee;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        /* Testimonials with Parallax */
+        .opiniones {
+            padding: 60px 5%;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=1600') center/cover;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+        }
+
+        .opiniones h2 { margin-bottom: 40px; }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Floating Bone Button */
+        .bone-btn {
+            position: fixed;
+            bottom: 100px;
+            left: 30px;
+            width: 70px;
+            height: 70px;
+            background: var(--primary-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .bone-btn:hover { transform: scale(1.1) rotate(15deg); }
+
+        /* Chatbot Floating */
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .chat-btn {
+            width: 60px;
+            height: 60px;
+            background: var(--accent-green);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .chat-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 300px;
+            height: 400px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+
+        .chat-header {
+            background: var(--primary-blue);
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: #f0f2f5;
+        }
+
+        .msg {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 15px;
+            max-width: 85%;
+            font-size: 0.9rem;
+        }
+
+        .msg.bot { background: white; align-self: flex-start; }
+        .msg.user { background: var(--primary-blue); color: white; align-self: flex-end; margin-left: auto; }
+
+        .chat-input {
+            padding: 15px;
+            border-top: 1px solid #eee;
+            display: flex;
+        }
+
+        .chat-input input {
+            flex: 1;
+            border: 1px solid #ddd;
+            padding: 8px;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        /* Modal Form */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: white;
+            width: 95%;
+            max-width: 500px;
+            max-height: 90vh;
+            border-radius: 20px;
+            padding: 25px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.9rem; }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        /* Compact Calendar */
+        .calendar-container {
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 5px;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+            text-align: center;
+        }
+
+        .day-name { font-size: 0.7rem; color: #888; padding-bottom: 5px; }
+        .day {
+            padding: 8px 0;
+            font-size: 0.8rem;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .day:hover { background: var(--light-blue); }
+        .day.selected { background: var(--primary-blue); color: white; }
+        .day.disabled { color: #ccc; cursor: not-allowed; }
+
+        footer {
+            background: var(--gray-light);
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Consultorio Quiropráctico</div>
+        <div class="contact-info">
+            <strong>Tels. 22 1283832</strong><br>
+            SAN FRANCISCO OCOTLÁN, 72680, PUE MEXICO
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-carousel" id="carousel">
+            <div class="carousel-item active">
+                <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=800" alt="Consulta">
+            </div>
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1579154235602-3c27f391d2c1?auto=format&fit=crop&q=80&w=800" alt="Tratamiento">
+            </div>
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800" alt="Clínica">
+            </div>
+            <div class="hero-content">
+                <h1>Recupera tu Bienestar</h1>
+                <p>Atención profesional con la Quiropráctica Ruth Rodriguez</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="services">
+        <h2>Nuestros Servicios</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-user-injured"></i>
+                <h3>Contracturas</h3>
+                <p>Alivio efectivo de tensión muscular y nudos de estrés.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-crutches"></i>
+                <h3>Torceduras</h3>
+                <p>Recuperación de lesiones articulares y esguinces.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-bone"></i>
+                <h3>Dolor de Espalda</h3>
+                <p>Tratamiento especializado para columna y articulaciones.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-spa"></i>
+                <h3>Relajamiento</h3>
+                <p>Técnicas para liberar la carga física y mental acumulada.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-female"></i>
+                <h3>Matriz y Ovarios</h3>
+                <p>Atención tradicional para la caída de matriz y molestias ováricas.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="opiniones">
+        <h2>Lo que dicen nuestros pacientes</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p>"La atención de la Dra. Ruth es excepcional. Llegué con un dolor de espalda terrible y en pocas sesiones me siento como nuevo."</p>
+                <br><strong>- Juan Pérez</strong>
+            </div>
+            <div class="testimonial-card">
+                <p>"Excelente trato humano. Se nota la experiencia y la dedicación en cada consulta. Muy recomendada."</p>
+                <br><strong>- María García</strong>
+            </div>
+            <div class="testimonial-card">
+                <p>"Me ayudó mucho con un problema de contracturas crónicas. El ambiente es muy profesional y confiable."</p>
+                <br><strong>- Carlos Mendoza</strong>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Consultorio Quiropráctico Ruth Rodriguez de Marquez</p>
+        <p>San Francisco Ocotlán, Puebla, México</p>
+    </footer>
+
+    <!-- Bone Button -->
+    <div class="bone-btn" id="boneBtn" title="Agendar Cita">
+        <i class="fas fa-bone"></i>
+    </div>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">Asistente Virtual</div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="msg bot">¡Hola! Soy tu asistente. ¿En qué puedo ayudarte hoy? Puedes preguntar por costos, horarios o servicios.</div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Escribe un mensaje...">
+                <button onclick="handleChat()" style="border:none; background:none; color:var(--primary-blue); cursor:pointer; margin-left:10px;"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <div class="chat-btn" id="chatBtn">
+            <i class="fas fa-comment-medical"></i>
+        </div>
+    </div>
+
+    <!-- Modal Form -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2 style="margin-bottom:20px; color:var(--primary-blue);">Agendar Cita</h2>
+            <form id="appointmentForm">
+                <div class="form-group">
+                    <label>Nombre Completo</label>
+                    <input type="text" id="formName" required>
+                </div>
+                <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="tel" id="formPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>Motivo de Consulta</label>
+                    <textarea id="formReason" rows="2" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Selecciona una Fecha</label>
+                    <div class="calendar-container">
+                        <div class="calendar-header">
+                            <span id="monthDisplay">Junio 2026</span>
+                        </div>
+                        <div class="calendar-grid" id="calendarGrid">
+                            <!-- Days will be generated by JS -->
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn-3d btn-accent" style="width:100%; margin-top:10px;">Enviar por WhatsApp</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Carousel Logic
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-item');
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        setInterval(nextSlide, 5000);
+
+        // Chatbot Logic
+        const chatBtn = document.getElementById('chatBtn');
+        const chatWindow = document.getElementById('chatWindow');
+        const chatInput = document.getElementById('chatInput');
+        const chatMessages = document.getElementById('chatMessages');
+        let interactionCount = 0;
+
+        chatBtn.onclick = () => {
+            chatWindow.style.display = chatWindow.style.display === 'flex' ? 'none' : 'flex';
+        };
+
+        function addMessage(text, sender) {
+            const div = document.createElement('div');
+            div.className = `msg ${sender}`;
+            div.innerText = text;
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function handleChat() {
+            const text = chatInput.value.trim().toLowerCase();
+            if (!text) return;
+
+            addMessage(chatInput.value, 'user');
+            chatInput.value = '';
+            interactionCount++;
+
+            setTimeout(() => {
+                if (text.includes('costo') || text.includes('precio')) {
+                    addMessage('Nuestros costos varían según el tratamiento. ¿Te gustaría agendar una valoración?', 'bot');
+                } else if (text.includes('horario')) {
+                    addMessage('Atendemos de Lunes a Viernes de 9:00 AM a 6:00 PM y Sábados de 9:00 AM a 2:00 PM.', 'bot');
+                } else if (text.includes('servicios') || text.includes('hacen')) {
+                    addMessage('Ofrecemos tratamiento para contracturas, torceduras, dolor de espalda, relajamiento y problemas de matriz/ovarios.', 'bot');
+                } else if (text.includes('matriz') || text.includes('ovarios')) {
+                    addMessage('Contamos con atención tradicional efectiva para caída de matriz y problemas ováricos.', 'bot');
+                } else if (text.includes('espalda') || text.includes('cuello')) {
+                    addMessage('Somos especialistas en columna vertebral y articulaciones.', 'bot');
+                } else if (text.includes('cita') || text.includes('agendar') || interactionCount >= 2) {
+                    addMessage('Para agendar una cita, es mejor hablar directamente.', 'bot');
+                    const btn = document.createElement('button');
+                    btn.className = 'btn-3d';
+                    btn.style.padding = '8px 15px';
+                    btn.style.fontSize = '0.8rem';
+                    btn.style.marginTop = '10px';
+                    btn.innerText = 'Hablar con un especialista';
+                    btn.onclick = () => window.open('https://wa.me/221283832?text=Hola,%20quisiera%20agendar%20una%20cita.');
+                    chatMessages.appendChild(btn);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                } else {
+                    addMessage('Lo siento, no entiendo la pregunta. ¿Puedes intentar con palabras como "horario" o "costos"?', 'bot');
+                }
+            }, 500);
+        }
+
+        chatInput.onkeypress = (e) => { if(e.key === 'Enter') handleChat(); };
+
+        // Modal & Calendar Logic
+        const boneBtn = document.getElementById('boneBtn');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const closeModal = document.getElementById('closeModal');
+        const calendarGrid = document.getElementById('calendarGrid');
+        let selectedDate = null;
+
+        boneBtn.onclick = () => modalOverlay.style.display = 'flex';
+        closeModal.onclick = () => modalOverlay.style.display = 'none';
+        window.onclick = (e) => { if(e.target == modalOverlay) modalOverlay.style.display = 'none'; };
+
+        function initCalendar() {
+            const days = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
+            days.forEach(d => {
+                const div = document.createElement('div');
+                div.className = 'day-name';
+                div.innerText = d;
+                calendarGrid.appendChild(div);
+            });
+
+            // Mocking June 2026 (Starts on Monday 1st)
+            for (let i = 1; i <= 30; i++) {
+                const div = document.createElement('div');
+                div.className = 'day';
+                div.innerText = i;
+                div.onclick = () => {
+                    document.querySelectorAll('.day').forEach(d => d.classList.remove('selected'));
+                    div.classList.add('selected');
+                    selectedDate = `${i}/06/2026`;
+                };
+                calendarGrid.appendChild(div);
+            }
+        }
+        initCalendar();
+
+        document.getElementById('appointmentForm').onsubmit = (e) => {
+            e.preventDefault();
+            const name = document.getElementById('formName').value;
+            const phone = document.getElementById('formPhone').value;
+            const reason = document.getElementById('formReason').value;
+
+            if (!selectedDate) {
+                alert('Por favor selecciona una fecha en el calendario.');
+                return;
+            }
+
+            const text = `Hola, mi nombre es ${name}. Quisiera agendar una cita.%0A*Teléfono:* ${phone}%0A*Motivo:* ${reason}%0A*Fecha solicitada:* ${selectedDate}`;
+            window.open(`https://wa.me/221283832?text=${text}`);
+        };
+    </script>
+</body>
+</html>
